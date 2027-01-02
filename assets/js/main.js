@@ -436,6 +436,34 @@
     items.forEach((el) => io.observe(el));
   }
 
+  /* ------------------------------------------------------------- hero logo */
+  // The clamp plays in a cinematic looping clip with a transparent background.
+  // Use the alpha WebM where it plays, the animated WebP on Safari, and keep
+  // the still when motion is reduced.
+  function initHeroLogo() {
+    const figure = document.getElementById("terminal");
+    const img = figure?.querySelector("img");
+    if (!figure || !img) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Safari and all iOS browsers: animated WebP instead of alpha WebM.
+    if ("GestureEvent" in window) {
+      img.src = "assets/humble_logo/humble-warez-clamp-cinematic-transparent.webp";
+      return;
+    }
+
+    const video = document.createElement("video");
+    video.muted = true;
+    video.autoplay = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.setAttribute("aria-label", img.alt);
+    video.addEventListener("loadeddata", () => figure.replaceChildren(video), { once: true });
+    video.addEventListener("error", () => video.remove(), { once: true });
+    video.src = "assets/humble_logo/humble-warez-clamp-cinematic-transparent.webm";
+  }
+
   /* ------------------------------------------------------------------ boot */
   function boot() {
     const saved = store.get(KEY.theme);
@@ -460,6 +488,8 @@
       renderSound();
       if (soundOn) chime();
     });
+
+    initHeroLogo();
 
     // Animated clips fall back to their first-frame poster when motion is reduced.
     const animated = document.querySelector("img[data-still]");

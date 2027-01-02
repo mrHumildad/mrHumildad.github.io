@@ -1,0 +1,24 @@
+<!-- Humble Warez clamp: transparent assembly animation -->
+<div id="hw-clamp" style="width:100%;max-width:560px;aspect-ratio:1"></div>
+<script>
+(function () {
+  var path = ""; // folder where the files live, e.g. "/media/"
+  var name = path + "humble_logo/humble-warez-clamp-cinematic-";
+  var box = document.getElementById("hw-clamp");
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var safari = "GestureEvent" in window; // Safari and all iPhone/iPad browsers
+  var el;
+  if (still || safari) {
+    el = new Image();
+    el.alt = "Humble Warez";
+    el.src = name + (still ? "final.webp" : "transparent.webp");
+  } else {
+    el = document.createElement("video");
+    el.muted = true; el.autoplay = true; el.loop = true; el.playsInline = true;
+    el.setAttribute("aria-label", "Humble Warez");
+    el.src = name + "transparent.webm";
+  }
+  el.style.cssText = "width:100%;height:100%;display:block";
+  box.appendChild(el);
+})();
+</script>
